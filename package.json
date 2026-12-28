@@ -1,0 +1,1 @@
+{"name":"coffee-east-showcase","private":true,"type":"module","scripts":{"check":"node --check dist/app.js && node --check dist/core.js && node scripts/check.mjs"}}
