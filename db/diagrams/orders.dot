@@ -1,0 +1,23 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",nodesep=.35,ranksep=.50,pad=.1,splines=polyline,fontname="DejaVu Sans"];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=13];
+ edge [fontname="DejaVu Sans",fontsize=11,color="#3B4652",arrowsize=.72,arrowhead=vee];
+ branches [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#E6EDF3"><B>branches</B></TD></TR><TR><TD ALIGN="LEFT">PK id: TEXT</TD></TR></TABLE>>];
+ menu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#E6EDF3"><B>menu_entries</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK branch_id: TEXT<BR/>PK product_id: TEXT</TD></TR></TABLE>>];
+ variants [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#E6EDF3"><B>variants</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK product_id: TEXT<BR/>PK variant_index: INTEGER</TD></TR></TABLE>>];
+ groups [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#E6EDF3"><B>group_options</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK product_id: TEXT<BR/>PK group_slug: TEXT<BR/>PK option_id: TEXT</TD></TR></TABLE>>];
+ orders [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#D7E8DE"><B>orders</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id: INTEGER<BR/>FK branch_id: TEXT<BR/>public_code: TEXT UNIQUE<BR/>status: TEXT<BR/>total_kop: INTEGER</TD></TR></TABLE>>];
+ items [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#D7E8DE"><B>order_items</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id: INTEGER<BR/>FK order_id, branch_id<BR/>FK product_id, variant_index<BR/>quantity, unit_price_kop: INTEGER</TD></TR></TABLE>>];
+ chosen [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#D7E8DE"><B>order_item_options</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK/FK order_item_id: INTEGER<BR/>FK product_id: TEXT<BR/>PK/FK group_slug, option_id: TEXT<BR/>option_label: TEXT<BR/>price_kop: INTEGER</TD></TR></TABLE>>];
+ history [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#4B5563"><TR><TD BGCOLOR="#D7E8DE"><B>order_status_history</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK id: INTEGER<BR/>FK order_id: INTEGER<BR/>status: TEXT<BR/>changed_at: TEXT</TD></TR></TABLE>>];
+ {rank=same;branches;menu;variants}
+ {rank=same;orders;groups}
+ {rank=same;history;items}
+ branches -> orders [label="1 : N"];
+ menu -> items [label="1 : N"];
+ variants -> items [label="0..1 : N"];
+ orders -> items [label="1 : N"];
+ orders -> history [label="1 : N"];
+ items -> chosen [label="1 : N"];
+ groups -> chosen [label="1 : N"];
+}

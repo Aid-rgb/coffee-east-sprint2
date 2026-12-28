@@ -1,0 +1,8 @@
+DEMO: {'id': 'DEMO-6D13FDAFE49D', 'status': 'new', 'total': 620.0, 'payment': 'test_succeeded'}
+Order lines:
+('Капучино', 2, 18000, 36000)
+('Мини-кюнефе с мороженым', 1, 26000, 26000)
+Total check: (62000, 62000)
+Payment: ('local_demo', 'succeeded', 62000)
+History: ['new', 'preparing', 'ready']
+Integrity: ok

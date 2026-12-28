@@ -1,0 +1,9 @@
+PASS 1: physical model, source import, integrity_check and foreign_key_check
+Rows: {"branches": 5, "branch_hours": 35, "categories": 20, "products": 176, "menu_entries": 347, "variants": 125, "modifier_groups": 602, "modifier_options": 287, "group_options": 3969}
+PASS 2: server pricing equals client core.js for 375 default variant/branch combinations
+PASS 3: invalid foreign key rejected
+PASS 4: HTTP checkout, stored order/items/options, synthetic payment, total and barista queue
+PASS 5: incorrect total, consent, product, quantity, second line and closed hours rejected; no partial writes
+PASS 6: status transition guard, history and queue lifecycle
+PASS 7: unpaid order excluded, status blocked, barista branch constraint
+SUCCESS: all 7 checks passed.
